@@ -1,0 +1,26 @@
+{
+  "name": "shattered-suns",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SHATTERED SUNS - a 3-minute animated space battle between two galactic empires, made with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "node scripts/make-audio.mts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

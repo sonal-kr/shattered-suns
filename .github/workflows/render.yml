@@ -1,0 +1,98 @@
+name: Render film
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: true
+
+env:
+  FRAMES_PER_CHUNK: 1080 # 10 chunks x 1080 frames = 10800 frames = 180 s at 60 fps
+
+jobs:
+  audio:
+    name: Synthesize soundtrack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/make-audio.mts out/soundtrack.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soundtrack
+          path: out/soundtrack.wav
+          retention-days: 3
+
+  render:
+    name: Render chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Render frames
+        run: |
+          START=$(( ${{ matrix.chunk }} * FRAMES_PER_CHUNK ))
+          END=$(( START + FRAMES_PER_CHUNK - 1 ))
+          npx remotion render Film out/chunk-${{ matrix.chunk }}.mp4 \
+            --frames=$START-$END --codec=h264 --crf=16 --pixel-format=yuv420p \
+            --muted --concurrency=100% --log=info
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 3
+
+  stitch:
+    name: Stitch chunks + mix audio
+    needs: [audio, render]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: soundtrack
+          path: audio
+      - name: Concatenate and mux
+        run: |
+          for i in $(seq 0 9); do echo "file 'chunks/chunk-$i.mp4'" >> list.txt; done
+          ffmpeg -y -f concat -safe 0 -i list.txt -i audio/soundtrack.wav \
+            -map 0:v -map 1:a -c:v copy \
+            -af "loudnorm=I=-15:TP=-1.5:LRA=11" -c:a aac -b:a 256k -ar 48000 \
+            -movflags +faststart -shortest shattered-suns.mp4
+          ffmpeg -y -i shattered-suns.mp4 -vf "fps=1/6,scale=384:-1,tile=6x5" -frames:v 1 contact-sheet.jpg
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=nw=1 shattered-suns.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shattered-suns
+          path: |
+            shattered-suns.mp4
+            contact-sheet.jpg
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "film-${{ github.run_number }}" shattered-suns.mp4 contact-sheet.jpg \
+            --repo "${{ github.repository }}" \
+            --title "SHATTERED SUNS - render #${{ github.run_number }}" \
+            --notes "3-minute 1080p60 render with synthesized soundtrack, built by GitHub Actions."

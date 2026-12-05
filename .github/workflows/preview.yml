@@ -1,0 +1,25 @@
+name: Preview stills
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: Frames to render as half-size stills
+        default: "250 400 750 1100 1300 1640 2040 2580 2780 2900 3250 3600 4040 4140 4340 4960 5465 5760 6420 6725 6950 7280 7580 7930 8340 8640 9080 9320 9480 9640 10190 10690"
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/stills.mjs "${{ inputs.frames }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: out/stills
