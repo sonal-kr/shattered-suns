@@ -58,7 +58,7 @@ export const ColdOpen: React.FC = () => {
         />
         <Stars count={340} speed={6} seed="cold" />
         <svg width={W} height={H} style={{ position: "absolute" }}>
-          <g transform="translate(960 520)">
+          <g transform="translate(960 400)">
             <circle r={140 * pulse} fill={SOL.amber} opacity={0.08} />
             <circle r={70 * pulse} fill={SOL.yellow} opacity={0.18} />
             <circle r={26} fill="#FFF7D1" />
@@ -68,8 +68,8 @@ export const ColdOpen: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <HudText lines={["YEAR 4,812 · GALACTIC CALENDAR", "The Crown Nebula, Sector Theta-9"]} x={120} y={100} delay={40} out={520} accent={COV.cyan} />
-      <BigWord text="TWO EMPIRES." at={200} out={290} color={SOL.amber} />
-      <BigWord text="ONE SKY." at={300} out={560} color={COV.mint} />
+      <BigWord text="TWO EMPIRES." at={200} out={290} color={SOL.amber} y={140} />
+      <BigWord text="ONE SKY." at={300} out={560} color={COV.mint} y={140} />
     </AbsoluteFill>
   );
 };
@@ -250,7 +250,7 @@ export const WarMap: React.FC = () => {
   const contested = f >= 420;
   const pulse = 0.5 + 0.5 * Math.sin(f * 0.3);
   return (
-    <AbsoluteFill style={{ background: COV.navy, transform: `translate(${shake.x}px, ${shake.y}px)` }}>
+    <AbsoluteFill style={{ background: COV.navy, transform: `translate(${shake.x}px, ${shake.y}px) scale(1.05)` }}>
       <Nebula
         base={COV.navy}
         opacity={0.55}

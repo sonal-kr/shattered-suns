@@ -186,7 +186,7 @@ export const Dogfight: React.FC = () => {
   const rc = locked ? "#FF4F6E" : COV.lime;
   const kill = dogEnemyPos(DOG_KILL);
   return (
-    <AbsoluteFill style={{ background: "#BFF3F0", transform: `translate(${shake.x}px, ${shake.y}px)` }}>
+    <AbsoluteFill style={{ background: "#BFF3F0", transform: `translate(${shake.x}px, ${shake.y}px) scale(1.04)` }}>
       <Cockpit f={f} speed={1.6} bank={-Math.sin((f / 60) * 1.3) * 8} alert={f >= 900 ? 1 : 0} companionTalking={(f > 380 && f < 450) || (f > 780 && f < 880) || (f > 920 && f < 1060)}>
         {alive ? (
           <Place x={enemy.x} y={enemy.y} angle={-90 + enemy.angle} scale={0.95}>

@@ -43,7 +43,7 @@ export const Pilot: React.FC<{ f: number; blinkAt?: number[]; look?: number; moo
       <g transform="translate(40 40)">
         <path d="M -150 -40 Q -150 -170 0 -175 Q 150 -170 150 -40 L 150 0 L -150 0 Z" fill="#6FCB72" />
         <ellipse cx={0} cy={30} rx={118} ry={130} fill="#E58466" />
-        <ellipse cx={30} cy={60} rx={88} ry={95} fill="#D66E5A" opacity={0.55} />
+        <ellipse cx={42} cy={70} rx={70} ry={80} fill="#D66E5A" opacity={0.3} />
         <path d="M -122 -10 Q -120 -120 0 -118 Q 110 -118 124 -30 Q 70 -82 -20 -60 Q -80 -50 -122 -10 Z" fill="#2A1530" />
         {/* eyes */}
         {[-48, 52].map((ex, i) => (

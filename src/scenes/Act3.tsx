@@ -157,11 +157,19 @@ export const Climax: React.FC = () => {
         <AbsoluteFill style={{ opacity: afterO }}>
           <AbsoluteFill style={{ background: "linear-gradient(180deg, #B0004F 0%, #D0104F 45%, #FF6A2A 100%)" }} />
           <svg width={W} height={H} style={{ position: "absolute" }}>
-            {Array.from({ length: 12 }, (_, i) => {
+            {Array.from({ length: 9 }, (_, i) => {
               const e = f - CLIMAX.mega;
-              const x = 160 * i + Math.sin(i * 2.3) * 60;
-              const y = 1100 - e * (0.6 + (i % 4) * 0.25) - (i % 3) * 120;
-              return <Puff key={i} x={x} y={y} r={180 + (i % 3) * 60 + e * 0.3} opacity={0.85} />;
+              const x = 230 * i - 60 + Math.sin(i * 2.3) * 70;
+              const y = 1180 - e * (0.5 + (i % 4) * 0.22) - (i % 3) * 150;
+              const r = 120 + (i % 4) * 45 + e * 0.25;
+              return (
+                <g key={i}>
+                  <Puff x={x} y={y} r={r} opacity={0.9} />
+                  <Puff x={x - r * 0.7} y={y + r * 0.35} r={r * 0.62} opacity={0.9} color="#FFD9A0" />
+                  <Puff x={x + r * 0.65} y={y - r * 0.45} r={r * 0.55} opacity={0.9} />
+                  <Puff x={x + r * 0.1} y={y - r * 0.85} r={r * 0.4} opacity={0.85} color="#FFF0CC" />
+                </g>
+              );
             })}
             {Array.from({ length: 9 }, (_, i) => (
               <g key={`bk${i}`} transform={`translate(${random(`ab${i}`) * W} ${random(`aby${i}`) * 600 - (f - CLIMAX.mega) * 0.4})`}>
@@ -209,10 +217,10 @@ export const Aftermath: React.FC = () => {
     []
   );
   const solari = [
-    { x: 1250, y: 300, s: 0.35 },
-    { x: 1400, y: 640, s: 0.5 },
-    { x: 1150, y: 820, s: 0.3 },
-    { x: 1600, y: 460, s: 0.4 },
+    { x: 1250, y: 470, s: 0.35 },
+    { x: 1420, y: 640, s: 0.5 },
+    { x: 1150, y: 700, s: 0.3 },
+    { x: 1620, y: 560, s: 0.4 },
   ];
   return (
     <AbsoluteFill>
@@ -292,8 +300,11 @@ export const EndTitle: React.FC = () => {
         style={{
           fontFamily: TITLE_FONT,
           fontWeight: 900,
-          fontSize: 170,
-          letterSpacing: 18 + (1 - p) * 60,
+          fontSize: 118,
+          letterSpacing: 12 + (1 - p) * 30,
+          whiteSpace: "nowrap",
+          display: "inline-block",
+          textAlign: "center",
           background: `linear-gradient(90deg, ${SOL.amber} 0%, ${SOL.crimson} 42%, ${COV.purple} 58%, ${COV.mint} 100%)`,
           WebkitBackgroundClip: "text",
           backgroundClip: "text",

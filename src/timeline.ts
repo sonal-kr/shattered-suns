@@ -63,7 +63,7 @@ export const rng = (seed: number) => {
 /* ---------------- BATTLE (scene-local frames) ---------------- */
 
 export const BATTLE_WORLD_W = 2400;
-export const battleCamX = (f: number) => -480 * Math.min(Math.max(f / 1440, 0), 1);
+export const battleCamX = (f: number) => -240 * Math.min(Math.max(f / 1440, 0), 1);
 
 export type Side = "cov" | "sol";
 
@@ -80,14 +80,14 @@ export type Fighter = {
 };
 
 export const COV_CRUISERS = [
-  { x: 380, y: 300, s: 0.8 },
-  { x: 230, y: 640, s: 1 },
-  { x: 560, y: 900, s: 0.7 },
+  { x: 440, y: 300, s: 0.8 },
+  { x: 380, y: 640, s: 1 },
+  { x: 620, y: 900, s: 0.7 },
 ];
 export const SOL_CRUISERS = [
-  { x: 2040, y: 270, s: 0.8 },
-  { x: 2190, y: 600, s: 1 },
-  { x: 1960, y: 880, s: 0.7 },
+  { x: 1840, y: 270, s: 0.8 },
+  { x: 1960, y: 600, s: 1 },
+  { x: 1780, y: 880, s: 0.7 },
 ];
 export const COV_CRUISER_DIES = { index: 1, at: 900 };
 export const SOL_CRUISER_DIES = { index: 1, at: 1180 };
